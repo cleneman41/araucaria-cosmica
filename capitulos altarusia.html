@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulos - Araucária Cósmica! Corporation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .site-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #000000;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .banner {
+            width: 100%;
+            background-color: #081e59;
+            line-height: 0;
+            overflow: hidden;
+        }
+
+        .banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .navbar {
+            display: flex;
+            background-color: #0055cc;
+            border-top: 3px solid #000000;
+            border-bottom: 3px solid #000000;
+        }
+
+        .navbar a {
+            flex: 1;
+            text-align: center;
+            padding: 12px 5px;
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.3rem;
+            border-right: 3px solid #000000;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .navbar a:last-child {
+            border-right: none;
+        }
+
+        .navbar a:hover,
+        .navbar a.ativo {
+            background-color: #003d99;
+            color: #ffde59;
+        }
+
+        .content {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 40px 35px;
+            min-height: 500px;
+            color: #222222;
+        }
+
+        .hq-cabecalho {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000000;
+        }
+
+        .hq-cabecalho img {
+            width: 110px;
+            height: 155px;
+            object-fit: cover;
+            border: 2px solid #000000;
+            flex-shrink: 0;
+        }
+
+        .hq-cabecalho h2 {
+            font-family: 'Architects Daughter', cursive;
+            font-size: 2rem;
+            color: #081e59;
+            margin-bottom: 8px;
+        }
+
+        .hq-cabecalho p {
+            color: #444444;
+            line-height: 1.45;
+        }
+
+        .lista-capitulos {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cap-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border: 2px solid #000000;
+            background-color: #fafafa;
+            color: #081e59;
+            text-decoration: none;
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.25rem;
+            transition: background-color 0.15s, transform 0.15s;
+        }
+
+        .cap-link:hover {
+            background-color: #eef4ff;
+            transform: translateX(4px);
+        }
+
+        .cap-pag {
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+            color: #555555;
+        }
+
+        .voltar-lista {
+            display: inline-block;
+            margin-top: 30px;
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.1rem;
+            color: #0055cc;
+            text-decoration: none;
+        }
+
+        .voltar-lista:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .navbar a {
+                border-right: none;
+                border-bottom: 2px solid #000000;
+            }
+            .navbar a:last-child {
+                border-bottom: none;
+            }
+            .hq-cabecalho {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-container">
+
+        <header class="banner">
+            <img src="banner.jpg" alt="Araucária Cósmica Corporation">
+        </header>
+
+        <nav class="navbar">
+            <a href="site.html">BLOG</a>
+            <a href="hqs.html" class="ativo">MINHAS HQs</a>
+            <a href="projetos.html">PROJETOS</a>
+            <a href="novels.html">NOVELS</a>
+            <a href="outros.html">OUTROS</a>
+        </nav>
+
+        <main class="content">
+
+            <div class="hq-cabecalho">
+                <img src="capadef4.jpg" alt="Capa da HQ 1">
+                <div>
+                    <h2>Título da HQ 1</h2>
+                    <p>Escolha um capítulo abaixo para abrir o leitor direto na página inicial dele.</p>
+                </div>
+            </div>
+
+            <!-- Basta alterar o número após ?pag= para a página em que cada capítulo começa -->
+            <div class="lista-capitulos">
+                <a href="altarusia.html?pag=1" class="cap-link">
+                    <span>Capítulo 1 — Maiden of the Sun</span>
+                    <span class="cap-pag">Pág. 1</span>
+                </a>
+
+                <a href="altarusia.html?pag=15" class="cap-link">
+                    <span>Capítulo 2 — Land of the Dead</span>
+                    <span class="cap-pag">Pág. 15</span>
+                </a>
+
+                <a href="altarusia.html?pag=25" class="cap-link">
+                    <span>Capítulo 3 — Banshee</span>
+                    <span class="cap-pag">Pág. 25</span>
+                </a>
+                 <a href="altarusia.html?pag=38" class="cap-link">
+                    <span>Capítulo 4 — Light up the Night</span>
+                    <span class="cap-pag">Pág. 38</span>
+                </a>
+                
+                 <a href="altarusia.html?pag=49" class="cap-link">
+                    <span>Capítulo 5 — Et Omnia Vanitas</span>
+                    <span class="cap-pag">Pág. 49</span>
+                </a>
+                <a href="altarusia.html?pag=66" class="cap-link">
+                    <span>Capítulo 6 — Help!</span>
+                    <span class="cap-pag">Pág. 66</span>
+                </a>
+
+               
+                <a href="altarusia.html?pag=78" class="cap-link">
+                    <span>Capítulo 7 — Life's essence</span>
+                    <span class="cap-pag">Pág. 78</span>
+                </a>
+
+                </a>
+                <a href="altarusia.html?pag=96" class="cap-link">
+                    <span>Capítulo 8 — Memento Mori</span>
+                    <span class="cap-pag">Pág. 96</span>
+                </a>
+              
+                <a href="altarusia.html?pag=112" class="cap-link">
+                    <span>Capítulo 9 — Daylight</span>
+                    <span class="cap-pag">Pág. 112</span>
+                </a>
+            </div>
+
+            <a href="hqs.html" class="voltar-lista">&#8592; Voltar para Minhas HQs</a>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

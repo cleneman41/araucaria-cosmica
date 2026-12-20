@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas HQs - Araucária Cósmica! Corporation</title>
+    <!-- Fonte manuscrita igual à do menu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        /* Container principal do site */
+        .site-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #000000;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Cabeçalho (Banner puxando a imagem do PC) */
+        .banner {
+            width: 100%;
+            background-color: #081e59;
+            line-height: 0;
+            overflow: hidden;
+        }
+
+        .banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Barra de Navegação (Menu Azul) */
+        .navbar {
+            display: flex;
+            background-color: #0055cc;
+            border-top: 3px solid #000000;
+            border-bottom: 3px solid #000000;
+        }
+
+        .navbar a {
+            flex: 1;
+            text-align: center;
+            padding: 12px 5px;
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.3rem;
+            border-right: 3px solid #000000;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .navbar a:last-child {
+            border-right: none;
+        }
+
+        .navbar a:hover,
+        .navbar a.ativo {
+            background-color: #003d99;
+            color: #ffde59;
+        }
+
+        /* Área de Conteúdo (Fundo Branco) */
+        .content {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 40px 35px;
+            min-height: 600px;
+            color: #222222;
+        }
+
+        /* Lista de HQs */
+        .hq-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 40px; /* Espaço vertical entre uma HQ e outra */
+        }
+
+        /* Cada item (Capa + Sinopse lado a lado) */
+        .hq-item {
+            display: flex;
+            align-items: stretch;
+            gap: 35px; /* Espaço entre a capa e a caixa de sinopse */
+        }
+
+        /* Capa clicável (retângulo vertical) */
+        .hq-capa {
+            flex-shrink: 0; /* Impede a capa de amassar */
+            width: 180px;
+            height: 250px;
+            border: 2px solid #000000; /* Pode trocar por #d92626 se quiser borda vermelha */
+            display: block;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            background-color: #f0f0f0;
+        }
+
+        .hq-capa:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .hq-capa img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Garante que a capa preencha todo o retângulo sem distorcer */
+            display: block;
+        }
+
+        /* Caixa da Sinopse ao lado */
+        .hq-sinopse {
+            flex: 1; /* Ocupa todo o restante da largura */
+            border: 2px solid #000000;
+            padding: 20px;
+            background-color: #fafafa;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .hq-sinopse h3 {
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.5rem;
+            color: #081e59;
+            margin-bottom: 10px;
+        }
+
+        .hq-sinopse p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #333333;
+        }
+
+        /* Responsividade para celulares */
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .navbar a {
+                border-right: none;
+                border-bottom: 2px solid #000000;
+            }
+            .navbar a:last-child {
+                border-bottom: none;
+            }
+            .hq-item {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            .hq-capa {
+                width: 200px;
+                height: 280px;
+            }
+            .hq-sinopse {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-container">
+        
+        <!-- Banner Superior -->
+        <header class="banner">
+            <img src="banner.jpg" alt="Araucária Cósmica Corporation">
+        </header>
+
+        <!-- Menu de Navegação -->
+        <nav class="navbar">
+            <a href="site.html">BLOG</a>
+            <a href="hqs.html" class="ativo">MINHAS HQs</a>
+            <a href="projetos.html">PROJETOS</a>
+            <a href="novels.html">NOVELS</a>
+            <a href="outros.html">OUTROS</a>
+        </nav>
+
+        <!-- Conteúdo Principal: Lista de HQs -->
+        <main class="content">
+            <div class="hq-lista">
+
+                <!-- HQ 1 -->
+                <article class="hq-item">
+                    <!-- Link para a página de leitura da HQ 1 -->
+                    <a href="capitulos altarusia.html" class="hq-capa" title="Clique para ler">
+                        <img src="capadef4.jpg" alt="Capa da HQ 1">
+                    </a>
+                    <div class="hq-sinopse">
+                        <h3>ALTARUSIA</h3>
+                        <p>
+                            No continente de Iliria, onde bestas e espiritos malignos assombram a terra, existe o pequeno Reino de Altarusia. Isolado do mundo, seus habitantes
+                            lutam diariamente pela sobrevivência. Dentre as defesas espirituais existe a Ordem das Damas do Sol, um culto exclusivamente femino de exorcistas
+                            a serviço da Igreja Católica contra as forças malígnas. 
+                        </p>
+                    </div>
+                </article>
+
+                <!-- HQ 2 -->
+                <article class="hq-item">
+                    <!-- Link para a página de leitura da HQ 2 -->
+                    <a href="bico do papagaio azul.html" class="hq-capa" title="Clique para ler">
+                        <img src="bpa.png" alt="Capa da HQ 2">
+                    </a>
+                    <div class="hq-sinopse">
+                        <h3>BICO DO PAPAGAIO AZUL</h3>
+                        <p>
+                            Pedro Dickson fez um pacto demoniaco em sua infância em troca de sobreviver uma doença desconhecida. Desde então, ele manteve em segredo seus poderes, preferindo não
+                            se envolver e viver a vida ao máximo, ignorando a ação demoniaca a sua volta. Até que encontra Scorpius Kurene, um jovem rapaz que se diz vir de um mundo paralelo em sua jornada contra
+                            os terríveis Arcontes. Um em busca da verdade e o outro atormentado pelo culpa, ambos se unem para investigar os brutais crimes ritualisticos na cidade do Bico do Papagaio Azul
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>

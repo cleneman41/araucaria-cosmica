@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitura da HQ - Araucária Cósmica! Corporation</title>
+    <!-- Fonte manuscrita igual à do menu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        /* Container principal do site */
+        .site-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #000000;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Cabeçalho (Banner puxando a imagem do PC) */
+        .banner {
+            width: 100%;
+            background-color: #081e59;
+            line-height: 0;
+            overflow: hidden;
+        }
+
+        .banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Barra de Navegação (Menu Azul) */
+        .navbar {
+            display: flex;
+            background-color: #0055cc;
+            border-top: 3px solid #000000;
+            border-bottom: 3px solid #000000;
+        }
+
+        .navbar a {
+            flex: 1;
+            text-align: center;
+            padding: 12px 5px;
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.3rem;
+            border-right: 3px solid #000000;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .navbar a:last-child {
+            border-right: none;
+        }
+
+        .navbar a:hover,
+        .navbar a.ativo {
+            background-color: #003d99;
+            color: #ffde59;
+        }
+
+        /* Área de Conteúdo (Fundo Branco) */
+        .content {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Moldura da Página da HQ */
+        .leitor-quadro {
+            width: 100%;
+            max-width: 720px;
+            border: 3px solid #000000;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .leitor-quadro img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Controles (Setas ← e → embaixo do quadro) */
+        .leitor-controles {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 0 15px;
+        }
+
+        .btn-seta {
+            background: none;
+            border: 2px solid transparent;
+            color: #081e59;
+            font-size: 2.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 2px 18px;
+            border-radius: 6px;
+            transition: transform 0.15s, color 0.15s, background-color 0.15s;
+            line-height: 1;
+        }
+
+        .btn-seta:hover:not(:disabled) {
+            color: #0055cc;
+            background-color: #eef4ff;
+            transform: scale(1.1);
+        }
+
+        .btn-seta:disabled {
+            color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .contador-paginas {
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.3rem;
+            color: #333333;
+        }
+
+        .voltar-lista {
+            margin-top: 25px;
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.1rem;
+            color: #0055cc;
+            text-decoration: none;
+        }
+
+        .voltar-lista:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsividade para celulares */
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .navbar a {
+                border-right: none;
+                border-bottom: 2px solid #000000;
+            }
+            .navbar a:last-child {
+                border-bottom: none;
+            }
+            .content {
+                padding: 20px 10px;
+            }
+            .btn-seta {
+                font-size: 2.2rem;
+                padding: 2px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-container">
+        
+        <!-- Banner Superior (dentro da pasta "site") -->
+        <header class="banner">
+            <img src="banner.jpg" alt="Araucária Cósmica Corporation">
+        </header>
+
+        <!-- Menu de Navegação -->
+        <nav class="navbar">
+            <a href="site.html">BLOG</a>
+            <a href="hqs.html" class="ativo">MINHAS HQs</a>
+            <a href="projetos.html">PROJETOS</a>
+            <a href="novels.html">NOVELS</a>
+            <a href="outros.html">OUTROS</a>
+        </nav>
+
+        <!-- Área do Leitor -->
+        <main class="content">
+            
+            <div class="leitor-quadro" onclick="mudarPagina(1)" title="Clique para avançar para a próxima página">
+                <img id="pagina-hq" src="BICO/pagi (1).png" alt="Página 1 da HQ">
+            </div>
+
+            <div class="leitor-controles">
+                <button class="btn-seta" id="btn-anterior" onclick="mudarPagina(-1)" title="Página anterior">&#8592;</button>
+                <span class="contador-paginas" id="contador">Página 1 / 14</span>
+                <button class="btn-seta" id="btn-proxima" onclick="mudarPagina(1)" title="Próxima página">&#8594;</button>
+            </div>
+
+            <a href="hqs.html" class="voltar-lista">&#8592; Voltar para Minhas HQs</a>
+
+        </main>
+
+    </div>
+
+    <script>
+        const pastaHQ = "BICO/";
+        const totalPaginas = 27;
+        const extensao = ".png";
+
+        const paginas = Array.from(
+            { length: totalPaginas },
+            (_, i) => `${pastaHQ}pagi (${i + 1})${extensao}`
+        );
+
+        const imgElemento = document.getElementById("pagina-hq");
+        const contadorElemento = document.getElementById("contador");
+        const btnAnterior = document.getElementById("btn-anterior");
+        const btnProxima = document.getElementById("btn-proxima");
+
+        function obterPaginaInicial() {
+            const params = new URLSearchParams(window.location.search);
+            const matchHash = window.location.hash.match(/pag=(\d+)/);
+            const bruto = params.get("pagi") || (matchHash ? matchHash[1] : "1");
+            const numero = Number.parseInt(bruto, 10);
+
+            if (Number.isInteger(numero) && numero >= 1 && numero <= paginas.length) {
+                return numero - 1;
+            }
+            return 0;
+        }
+
+        let paginaAtual = obterPaginaInicial();
+
+        function atualizarLeitor(sincronizarHash = false) {
+            imgElemento.src = paginas[paginaAtual];
+            imgElemento.alt = `Página ${paginaAtual + 1} da HQ`;
+            contadorElemento.textContent = `Página ${paginaAtual + 1} / ${paginas.length}`;
+
+            btnAnterior.disabled = paginaAtual === 0;
+            btnProxima.disabled = paginaAtual === paginas.length - 1;
+
+            if (sincronizarHash) {
+                const novoHash = `#pag=${paginaAtual + 1}`;
+                if (window.location.hash !== novoHash) {
+                    window.location.hash = novoHash;
+                }
+            }
+        }
+
+        function mudarPagina(direcao) {
+            const novaPagina = paginaAtual + direcao;
+            if (novaPagina >= 0 && novaPagina < paginas.length) {
+                paginaAtual = novaPagina;
+                atualizarLeitor(true);
+                document.querySelector(".leitor-quadro").scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }
+
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "ArrowRight") mudarPagina(1);
+            if (evento.key === "ArrowLeft") mudarPagina(-1);
+        });
+
+        window.addEventListener("hashchange", () => {
+            paginaAtual = obterPaginaInicial();
+            atualizarLeitor(false);
+        });
+
+        atualizarLeitor(false);
+    </script>
+
+</body>
+</html>

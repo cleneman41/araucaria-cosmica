@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araucária Cósmica! Corporation</title>
+    <!-- Importando uma fonte manuscrita parecida com a da imagem -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000; /* Fundo preto das laterais */
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        /* Container principal do site */
+        .site-container {
+            width: 100%;
+            max-width: 900px; /* Largura máxima do site */
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #000000;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Cabeçalho (Banner puxando a imagem do PC) */
+        .banner {
+            width: 100%;
+            background-color: #081e59;
+            line-height: 0; /* Evita espaço vazio embaixo da imagem */
+            overflow: hidden;
+        }
+
+        .banner img {
+            width: 100%;
+            height: auto; /* Mantém a proporção original do desenho */
+            display: block;
+        }
+
+        /* Barra de Navegação (Menu Azul) */
+        .navbar {
+            display: flex;
+            background-color: #0055cc; /* Azul vibrante do menu */
+            border-top: 3px solid #000000;
+            border-bottom: 3px solid #000000;
+        }
+
+        .navbar a {
+            flex: 1; /* Faz todos os 5 botões terem a mesma largura */
+            text-align: center;
+            padding: 12px 5px;
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Architects Daughter', cursive;
+            font-size: 1.3rem;
+            border-right: 3px solid #000000; /* Divisórias pretas entre os botões */
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* Remove a borda preta do último botão */
+        .navbar a:last-child {
+            border-right: none;
+        }
+
+        /* Efeito ao passar o mouse */
+        .navbar a:hover {
+            background-color: #003d99;
+            color: #ffde59;
+        }
+
+        /* Área de Conteúdo (Fundo Branco) */
+        .content {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 30px;
+            min-height: 600px; /* Altura mínima para a área branca */
+            color: #333333;
+        }
+
+        /* Responsividade para celulares */
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .navbar a {
+                border-right: none;
+                border-bottom: 2px solid #000000;
+            }
+            .navbar a:last-child {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-container">
+        
+        <!-- Banner Superior -->
+        <header class="banner">
+            <!-- Substitua "banner-araucaria.jpg" pelo nome exato e extensão da sua imagem -->
+            <img src="banner.jpg" alt="Araucária Cósmica Corporation">
+        </header>
+
+        <!-- Menu de Navegação -->
+        <nav class="navbar">
+            <a href="#blog">BLOG</a>
+            <a href="HQS.HTML">MINHAS HQs</a>
+            <a href="#projetos">PROJETOS</a>
+            <a href="novels.html">NOVELS</a>
+            <a href="#outros">OUTROS</a>
+        </nav>
+
+        <!-- Conteúdo Principal (Área Branca) -->
+        <main class="content">
+            <h2>Bem-vindo à Araucária Cósmica!</h2>
+            <img src="baner.png" width="866" height="475" >
+            <p style="margin-top: 15px;">Olá, eu sou Cleneman, criador de quadrinhos, novels jogos e tudo oque me der na telha de fazer.
+            seja bem vindo ao meu site, aqui você poderá encontrar todos os meus projetos como tambem usarei este espaço para falar coisas relacionadas
+            a criação de quadrinhos e até assuntos diversos.
+               </p>
+        </main>
+
+    </div>
+
+</body>
+</html>
